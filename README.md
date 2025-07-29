@@ -1,7 +1,7 @@
 <!-- BEGIN_TF_DOCS -->
-# wanted-cloud/terraform-module-template
+# wanted-cloud/terraform-azure-aadb2c-directory
 
-This repository represents a template for a Terraform building block module as we think it should be done, so it's for sure opinionated but in our eyes simple and powerful. Feel free to use or contribute.
+Terraform building block module representing Azure EntraID B2C tenant creation.
 
 ## Table of contents
 
@@ -15,19 +15,61 @@ This repository represents a template for a Terraform building block module as w
 
 ## Requirements
 
-No requirements.
+The following requirements are needed by this module:
+
+- <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) (>= 1.9)
+
+- <a name="requirement_azurerm"></a> [azurerm](#requirement\_azurerm) (>=4.20.0)
 
 ## Providers
 
-No providers.
+The following providers are used by this module:
+
+- <a name="provider_azurerm"></a> [azurerm](#provider\_azurerm) (>=4.20.0)
 
 ## Required Inputs
 
-No required inputs.
+The following input variables are required:
+
+### <a name="input_domain_name"></a> [domain\_name](#input\_domain\_name)
+
+Description: The domain name for the Azure B2C tenant.
+
+Type: `string`
+
+### <a name="input_resource_group_name"></a> [resource\_group\_name](#input\_resource\_group\_name)
+
+Description: Name of the resource group in which the Azure AI Foundry instance will be created.
+
+Type: `string`
 
 ## Optional Inputs
 
 The following input variables are optional (have default values):
+
+### <a name="input_country_code"></a> [country\_code](#input\_country\_code)
+
+Description: The country code for the Azure B2C tenant.
+
+Type: `string`
+
+Default: `"CZ"`
+
+### <a name="input_data_residency_location"></a> [data\_residency\_location](#input\_data\_residency\_location)
+
+Description: The data residency location for the Azure B2C tenant.
+
+Type: `string`
+
+Default: `"Europe"`
+
+### <a name="input_display_name"></a> [display\_name](#input\_display\_name)
+
+Description: The display name for the Azure B2C tenant.
+
+Type: `string`
+
+Default: `""`
 
 ### <a name="input_metadata"></a> [metadata](#input\_metadata)
 
@@ -55,13 +97,36 @@ object({
 
 Default: `{}`
 
+### <a name="input_sku_name"></a> [sku\_name](#input\_sku\_name)
+
+Description: The SKU name for the Azure B2C tenant.
+
+Type: `string`
+
+Default: `"PremiumP1"`
+
+### <a name="input_tags"></a> [tags](#input\_tags)
+
+Description: Tags to be applied to the Azure B2C resources.
+
+Type: `map(string)`
+
+Default: `{}`
+
 ## Outputs
 
-No outputs.
+The following outputs are exported:
+
+### <a name="output_aadb2c_directory"></a> [aadb2c\_directory](#output\_aadb2c\_directory)
+
+Description: n/a
 
 ## Resources
 
-No resources.
+The following resources are used by this module:
+
+- [azurerm_aadb2c_directory.this](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/aadb2c_directory) (resource)
+- [azurerm_resource_group.this](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/data-sources/resource_group) (data source)
 
 ## Usage
 
@@ -83,6 +148,9 @@ The minimal usage for the module is as follows:
 ```hcl
 module "template" {
     source = "../.."
+
+    domain_name         = "exampleb2c"
+    resource_group_name = "example-rg"
 }
 ```
 ## Contributing

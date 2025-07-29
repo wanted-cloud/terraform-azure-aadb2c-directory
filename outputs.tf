@@ -1,1 +1,3 @@
-// Place for module output variables
+output "aadb2c_directory" {
+  value = azurerm_aadb2c_directory.this
+}
